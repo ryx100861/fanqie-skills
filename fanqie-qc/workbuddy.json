@@ -1,0 +1,6 @@
+{
+  "display_name": "番茄质检改稿",
+  "display_name_en": "Fanqie QC",
+  "description_zh": "生成小说后按官方97条清单质检，指出不合格项，再按官方教学的方法改写并复核",
+  "description_en": "Quality-check and revise novel drafts following Fanqie official checklists"
+}
