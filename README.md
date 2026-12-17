@@ -2,10 +2,10 @@
 
 [![Skills](https://img.shields.io/badge/Skills-fanqie--write%20%2B%20fanqie--qc-e85d4a)](#技能一fanqie-write--番茄小说生成)
 [![Checklist](https://img.shields.io/badge/Checklist-97%E6%9D%A1%E5%AE%98%E6%96%B9%E8%87%AA%E6%9F%A5-2ea44f)](#技能二fanqie-qc--番茄质检改稿)
-[![Platform](https://img.shields.io/badge/Platform-WorkBuddy%20%2F%20Claude%20Skills-8250df)](#安装)
+[![Format](https://img.shields.io/badge/Format-Agent%20Skills%20(SKILL.md)-8250df)](#兼容性与安装)
 [![License](https://img.shields.io/badge/License-%E5%AD%A6%E4%B9%A0%E4%BA%A4%E6%B5%81%E7%94%A8%E9%80%94-lightgrey)](#版权与免责声明)
 
-一套面向 **番茄小说** 创作者的 AI 技能包，由两个互补技能组成：
+一套面向 **番茄小说** 创作者的通用 **Agent Skills** 技能包（`SKILL.md` 格式，不绑定任何平台），由两个互补技能组成：
 
 - **`fanqie-write`**：把番茄官方 12 篇创作者教学内化为**生成期约束**，按设定库、人物卡、时间线、章纲四要素写前对齐，从源头避坑地写小说 / 章节；
 - **`fanqie-qc`**：把官方 **97 条自查清单** 与 12 篇教学的「🔍怎么识别」当作质检标准，逐项判定并指出命中原文位置，再按官方解法的 **九类方法动作**（删 / 压 / 换 / 补 / 升 / 限 / 校 / 结构 / 排版）针对性改写当前稿件，改完复核。
@@ -150,9 +150,37 @@ fanqie-write 生成章节  ──▶  正文 + 本章设定记录  ──▶  fa
 
 ---
 
-## 安装
+## 兼容性与安装
 
-**WorkBuddy（Windows）**：把两个技能目录复制到用户级技能目录 `%USERPROFILE%\.workbuddy\skills\`
+### 为什么是通用的
+
+两个技能都只依赖通用的 **Agent Skills** 结构：一个带 YAML frontmatter（`name` + `description`）的 `SKILL.md` 和同目录的 Markdown 素材，**不调用任何平台专有 API、不依赖脚本**。因此任何支持 `SKILL.md` 的 AI 工具都能加载：
+
+- `SKILL.md` 里的 `description` 写了触发词，工具据此自动识别何时调用；
+- `references/` 是纯 Markdown，被 `SKILL.md` 用相对路径引用，随技能目录一起复制即可；
+- 目录里的 `workbuddy.json`、`_skillhub_meta.json` 只是 WorkBuddy 的展示元数据，**其他工具会忽略，可留可删**。
+
+### 通用安装方法（所有工具一样）
+
+把 `fanqie-write/` 和 `fanqie-qc/` 两个文件夹，复制到你所使用工具的个人 skills 目录：
+
+```text
+<你的工具 skills 目录>/
+├── fanqie-write/
+└── fanqie-qc/
+```
+
+常见工具的个人 skills 目录：
+
+| 工具 | 个人技能目录 |
+|---|---|
+| WorkBuddy | `~/.workbuddy/skills/`（Windows：`%USERPROFILE%\.workbuddy\skills\`） |
+| Claude Code | `~/.claude/skills/` |
+| 其他支持 SKILL.md 的工具 | 以各工具文档说明的 skills 目录为准 |
+
+### 具体命令
+
+**Windows（WorkBuddy）**：
 
 ```bat
 xcopy /E /I fanqie-write "%USERPROFILE%\.workbuddy\skills\fanqie-write"
@@ -162,10 +190,15 @@ xcopy /E /I fanqie-qc    "%USERPROFILE%\.workbuddy\skills\fanqie-qc"
 **macOS / Linux**：
 
 ```bash
+# WorkBuddy
 cp -r fanqie-write fanqie-qc ~/.workbuddy/skills/
+# Claude Code
+cp -r fanqie-write fanqie-qc ~/.claude/skills/
 ```
 
-安装后在对话中直接说触发词即可，例如：
+部分工具（如 Claude Code）还支持**项目级**安装：在项目根目录建 `.claude/skills/`，把两个目录放进去即可只对该项目生效。
+
+安装后无需重启配置，在对话中直接用触发词调用，例如：
 
 ```text
 按官方教学写《XXX》第 3 章，这是黄金三章最后一章
@@ -186,8 +219,8 @@ fanqie-skills/
 │   │   ├── teaching-02-人物与设定.md      # 人设崩塌 4 坑、动机转变、纸片人、设定崩、力量体系
 │   │   ├── teaching-03-综合.md            # 注水/信息杂/套路重复、出戏感、节奏冲突爽点
 │   │   └── checklists.md                 # 10 份自查清单，共 97 条
-│   ├── workbuddy.json                   # WorkBuddy 技能元数据
-│   └── _skillhub_meta.json
+│   ├── workbuddy.json                   # WorkBuddy 展示元数据（其他工具忽略，可删）
+│   └── _skillhub_meta.json              # 同上
 └── fanqie-qc/                           # 技能二：番茄质检改稿（结构同 fanqie-write）
     ├── SKILL.md
     ├── references/                      # 与 fanqie-write 为同一份素材副本（技能需自包含）
